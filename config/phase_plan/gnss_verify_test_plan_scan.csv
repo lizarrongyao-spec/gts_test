@@ -1,0 +1,8 @@
+# Version: P1_2025.06.09_Scan,,,,,,,,,,,,,,,,,,,,,,,
+ignore,comment,phase,method,method_params,phase_generation_rule,phase_generation_params,measurement_plan,phase_timeout,run_if,retry_if,max_retries,system,station_rf_path_scheme,band,channel,meas_items,rx_meas_source,tx_meas_source,rx_rf_path,rx_power_level,SIGNAL_TO_NOISE,FREQUENCY_ERROR,POWER
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.instrument_init,,,,@measurement_from_callback,30,,,,GPS,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.dut_init,,,,@measurement_from_callback,30,,,,GPS,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.measure,,,,@measurement_from_callback,30,,,,GPS,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",L1,,SIGNAL_TO_NOISE,DUT,,RX0,-100,carrier_to_noise_ratio_db_hz,frequency_error_ppm,power_dbm
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.measure,,,,@measurement_from_callback,30,,,,GPS,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",L5,,SIGNAL_TO_NOISE,DUT,,RX0,-100,carrier_to_noise_ratio_db_hz,frequency_error_ppm,power_dbm
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.dut_teardown,,,,@measurement_from_callback,30,,,,,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.instrument_teardown,,,,@measurement_from_callback,30,,,,,,,,,,,,,,,

@@ -1,0 +1,3 @@
+# Version: P2_2024.09.19,,,,
+phase,measurement,method,method_params,return_key
+save_station_path_loss_cal_data,status,cte_test.rf.test_phases.cellular.tests.RfTest.save_loss_file,@save_updates_only=false,status

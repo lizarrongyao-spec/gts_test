@@ -1,0 +1,6 @@
+target_to_mock,return_value,side_effect,new_target
+cte_test.common.communication.socket_scpi.SocketScpi.connect,,,cte_test.common.tools.mock_util.mock_comm.MockComm.connect
+cte_test.common.communication.socket_scpi.SocketScpi.cmd_start,,,cte_test.common.tools.mock_util.mock_comm.MockComm.cmd_start
+cte_test.common.communication.socket_scpi.SocketScpi.cmd_stop,,,cte_test.common.tools.mock_util.mock_comm.MockComm.cmd_stop
+cte_test.common.communication.socket_scpi.SocketScpi.cmd,,,cte_test.common.tools.mock_util.mock_comm.MockComm.cmd
+cte_test.common.communication.socket_scpi.SocketScpi.disconnect,,,cte_test.common.tools.mock_util.mock_comm.MockComm.disconnect

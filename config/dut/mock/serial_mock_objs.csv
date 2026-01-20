@@ -1,0 +1,6 @@
+target_to_mock,return_value,side_effect,new_target
+cte_test.common.communication.serial.SerialComm.clear_read_buffer,,,
+cte_test.common.communication.serial.SerialComm.connect,,,cte_test.common.tools.mock_util.mock_comm.MockComm.connect
+cte_test.common.communication.serial.SerialComm.cmd_start,,,cte_test.common.tools.mock_util.mock_comm.MockComm.cmd_start
+cte_test.common.communication.serial.SerialComm.cmd_stop,,,cte_test.common.tools.mock_util.mock_comm.MockComm.cmd_stop
+cte_test.common.communication.serial.SerialComm.disconnect,,,cte_test.common.tools.mock_util.mock_comm.MockComm.disconnect

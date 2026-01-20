@@ -1,0 +1,92 @@
+# Version: P1_2025.07.07_Scan,,,,,,,,,,,,,
+# Config: enable_regex_name,,,,,,,,,,,,,
+product,sku,device_config,test_mode,phase_name,measurement_name,lsl,usl,scof_lsl,scof_usl,search_pattern,validator_rule,cpk_analysis,comments
+,,,,.*,.*_antenna_tune_codes,0,255,,,,lsl<=x<=usl,,
+,,,,.*,dut_.*_temperature_degC,-40,75,,,,lsl<=x<=usl,,
+,,,,.*,dut_.*_temperature_status,0,0,,,,lsl<=x<=usl,,
+,,,,LTE_instrument_init,LTE_instrument_init_status,0,0,,,,lsl<=x<=usl,,
+,,,,LTE_instrument_init,RF_path_loss_.*_(RX|TX)_Ant\d*_.*_.*MHz,0,99,,,,lsl<=x<=usl,,
+,,,,LTE_dut_init,LTE_dut_init_status,0,0,,,,lsl<=x<=usl,,
+,,,,dut_info_report,DUT_sku,,,,,\w,re.search,,
+,,,,dut_info_report,DUT_fw_version,,,,,\w+[^N/A],re.search,,
+,,,,dut_info_report,DUT_battery_level,0,100,,,,lsl<=x<=usl,,
+,,,,dut_info_report,DUT_battery_voltage,0,100,,,,lsl<=x<=usl,,
+,,,,dut_info_report,DUT_pa_temperature,-10,100,,,,lsl<=x<=usl,,
+,,,,dut_info_report,DUT_tune_code,0,0,,,,lsl<=x<=usl,,
+,,,,desense_aggressor_on,DUT_aggressor_on,0,0,,,,lsl<=x<=usl,,
+,,,,desense_aggressor_off,DUT_aggressor_off,0,0,,,,lsl<=x<=usl,,
+,,,,LTE_instrument_teardown,LTE_instrument_teardown_status,0,0,,,,lsl<=x<=usl,,
+,,,,LTE_dut_teardown,LTE_dut_teardown_status,0,0,,,,lsl<=x<=usl,,
+,,,,LTE,LTE_\w*-B\d*_(\w)?CH\d*_TX_.*_Ant\d_BW10_QPSK_12RB@\d*_TXP.*_tx_power_dbm,-30,40,,,,lsl<=x<=usl,,
+,,,,LTE,LTE_\w*-B\d*_(\w)?CH\d*_RX\d_TX_.*_Ant\d_BW10_QPSK_\d*RB@\d*_TXP.*_RXP-65.0_rx_power_dbm,-110,-45,,,,lsl<=x<=usl,,
+,,,,LTE,LTE_\w*-B\d*_(\w)?CH\d*_RX\d_TX_.*_Ant\d_BW10_QPSK_\d*RB@\d*_TXP.*_RXP-90.0_rx_power_dbm,-95,-85,,,,lsl<=x<=usl,,
+,,,,LTE,LTE_\w*-B(71|12|17|28)_(\w)?CH\d*_RX\d_TX_.*_Ant\d_BW10_QPSK_\d*RB@\d*_TXP.*_RXP.*_rx_estimated_sensitivity_level_dbm,,-85,,,,x<=usl,,
+,,,,LTE,LTE_\w*-B(13|26|18|5|19|20)_(\w)?CH\d*_RX\d_TX_.*_Ant\d_BW10_QPSK_\d*RB@\d*_TXP.*_RXP.*_rx_estimated_sensitivity_level_dbm,,-88,,,,x<=usl,,
+,,,,LTE,LTE_\w*-B(4|66|3|2|25|1|7)_(\w)?CH\d*_RX\d_TX_.*_Ant\d_BW10_QPSK_\d*RB@\d*_TXP.*_RXP.*_rx_estimated_sensitivity_level_dbm,,-88,,,,x<=usl,,
+,,,,LTE,LTE_\w*-B8_LCH\d*_RX\d_TX_.*_Ant\d_BW10_QPSK_\d*RB@\d*_TXP.*_RXP.*_rx_estimated_sensitivity_level_dbm,,-88,,,,x<=usl,,
+,,,,LTE,LTE_\w*-B8_(M|H)CH\d*_RX\d_TX_.*_Ant\d_BW10_QPSK_\d*RB@\d*_TXP.*_RXP.*_rx_estimated_sensitivity_level_dbm,,-88,,-75,,x<=usl,,
+,,,calibration,WIFI,Calibrated_PathLoss,,60,,,,x <= usl,,
+,,,calibration,BT,Calibrated_PathLoss,,60,,,,x <= usl,,
+,,,calibration,LTE,Calibrated_PathLoss,,60,,,,x <= usl,,
+,,,calibration,WCDMA,Calibrated_PathLoss,,60,,,,x <= usl,,
+,,,calibration,GNSS,Calibrated_PathLoss,,60,,,,x <= usl,,
+,,,,check_station_bits,status,,,,,,is_true,,
+,,,,set_station_bits,status,,,,,,is_true,,
+,,,,set_station_bits,connection_type,,,,,,not_none,,
+,,,,set_station_bits,final_result,,,,,,not_none,,
+,,,,GNSS_instrument_init,GNSS_instrument_init_status,0,0,,,,lsl<=x<=usl,,
+,,,,GNSS_instrument_init,RF_path_loss_.*_(RX|TX)_Ant\d*_.*_.*MHz,0,99,,,,lsl<=x<=usl,,
+,,,,GNSS_dut_init,GNSS_dut_init_status,0,0,,,,lsl<=x<=usl,,
+,,,,GNSS_instrument_teardown,GNSS_instrument_teardown_status,0,0,,,,lsl<=x<=usl,,
+,,,,GNSS_dut_teardown,GNSS_dut_teardown_status,0,0,,,,lsl<=x<=usl,,
+,,,,GPS.*rx_quality,GPS_.*_carrier_to_noise_ratio_db_hz,20,90,,,,lsl<=x<=usl,TRUE,
+,,,,GPS.*rx_quality,GPS_.*_frequency_error_ppm,-10,10,,,,lsl<=x<=usl,TRUE,
+,,,,WIFI_dut_init,WIFI_dut_init_status,0,0,,,,lsl<=x<=usl,,
+,,,,WIFI_dut_disconnect,WIFI_dut_disconnect,0,0,,,,lsl<=x<=usl,,
+,,,,WIFI_instrument_init,WIFI_instrument_init_status,0,0,,,,lsl<=x<=usl,,
+,,,,WIFI_instrument_init,RF_path_loss_\w*_\w*_\w*_\w*,0,99,,,,lsl<=x<=usl,,
+,,,,WIFI_instrument_disconnect,WIFI_instrument_disconnect,0,0,,,,lsl<=x<=usl,,
+,,,,delay,delay_\d*,0,0,,,,lsl<=x<=usl,,
+,,,,wlan_fw_version,wlan_fw_version,,,,,.*,re.search,,
+,,,,WIFI,WIFI_OTP_Read_After,,,,,(([0-9A-F][1-9A-F])|([1-9A-F][0-9A-F]))-,re.search,,First section otp after writing
+,,,,WIFI,WIFI_otp_read_status,,,,,\w*,re.search,,
+,,,,WIFI,WIFI_BCM_OTP_length,200,,,,,lsl <= x,,
+,,,,WIFI,WIFI_BCM_OTP_Read_(\w*),,,,,\w*,re.search,,
+,,,,WIFI,WIFI_BCM_OTP_Write_(\w*)_C\d*,0,0,,,,lsl<=x<=usl,,
+,,,,WIFI,WIFI.*_(N|AC|AX|BE)_BW(20|40|80|160)_MCS0_CH\d*_C\d*_P16.0_max_txp_avg,-30,40,,,,lsl<=x<=usl,TRUE,TX power of MCS0
+,,,,WIFI,WIFI.*_(N|AC|AX|BE)_BW(20|40|80|160)_MCS0_CH\d*_C\d*_P-79.0_rx_level,-120,-70,,,,lsl<=x<=usl,TRUE,TX power of MCS0
+,,,,WIFI,WIFI.*_(N|AC|AX|BE)_BW(20|40|80|160)_MCS0_CH\d*_C\d*_P-73.0_rx_level,-120,-70,,,,lsl<=x<=usl,TRUE,TX power of MCS0
+,,,,BT_dut_init,BT_dut_init_status,0,0,,,,lsl<=x<=usl,,
+,,,,BT_dut_init,BT_dut_init_wearable_status,0,0,,,,lsl<=x<=usl,,
+,,,,BT_dut_disconnect,BT_dut_disconnect,0,0,,,,lsl <= x <= usl,,
+,,,,BT_instrument_init,BT_instrument_init_status,0,0,,,,lsl <= x <= usl,,
+,,,,BT_instrument_init,RF_path_loss_\w*_\w*_\w*_\w*,0,99,,,,lsl <= x <= usl,,
+,,,,BT_instrument_disconnect,BT_instrument_disconnect,0,0,,,,lsl <= x <= usl,,
+,,,,BT,BT_otp_length,200,,,,,lsl <= x,,
+,,,,BT,BT_otp_read_(\w*),,,,,\w*,re.search,,
+,,,,BT,bt_\w*_write_\w*status,0,0,,,,lsl <= x <= usl,,
+,,,,BT_hci_cmd,BT_hci_cmd_status,,,,,\w*,re.search,,
+,,,,BT,BT.*_Ant\d_\w*_CH\d*_C\d*_1DH5_max_pwr_avg,0,20,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_\w*_CH\d*_C\d*_1DH5_max_pwr_pk,0,20,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_\w*_CH\d*_C\d*_2DH5_max_pwr_avg,0,20,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_\w*_CH\d*_C\d*_2DH5_max_pwr_pk,0,20,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_\w*_CH\d*_C\d*_1LE_max_pwr_avg,0,20,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_\w*_CH\d*_C\d*_1LE_max_pwr_pk,0,20,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_CH\d*_C\d*_1LE_max_pwr_avg,0,20,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_CH\d*_C\d*_1LE_max_pwr_pk,0,20,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_CH\d*_C\d*_1DH5_max_pwr_avg,0,20,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_CH\d*_C\d*_1DH5_max_pwr_pk,0,20,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_CH\d*_C\d*_1DH5_cell_power-89.0_rssi,-100,-80,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_CH\d*_C\d*_1DH5_cell_power-89.0_ber,-100,-80,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_\w*_CH\d*_C\d*_1DH5_cell_power-89.0_rssi,-100,-80,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_\w*_CH\d*_C\d*_1DH5_cell_power-89.0_ber,0,30.8,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_\w*_CH\d*_C\d*_1LE_cell_power-89.0_rssi,-100,-80,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,BT,BT.*_Ant\d_\w*_CH\d*_C\d*_1LE_cell_power-89.0_per,,10,,,,lsl<=x<=usl,TRUE,LE power limit
+,,,,NB_IOT_instrument_init,NB_IOT_instrument_init_status,0,0,,,,lsl<=x<=usl,,
+,,,,NB_IOT_instrument_init,RF_path_loss_.*_(RX|TX)_Ant\d*_.*_.*MHz,0,99,,,,lsl<=x<=usl,,
+,,,,NB_IOT_dut_init,NB_IOT_dut_init_status,0,0,,,,lsl<=x<=usl,,
+,,,,NB_IOT,NB_IOT_\w*-B\d*_(\w)?CH\d*_TX_.*_Ant\d_.*KHZ@\d+_(QPSK|BPSK)_TXP.*_tx_power_dbm,-30,40,,,,lsl<=x<=usl,,
+,,,,NB_IOT,NB_IOT_\w*-B\d*_(\w)?CH\d*_RX\d_TX_.*_Ant\d_.*KHZ@\d+_(QPSK|BPSK)_TXP.*_RXP-65.0_rx_power_dbm,-110,-45,,,,lsl<=x<=usl,,
+,,,,NB_IOT_instrument_teardown,NB_IOT_instrument_teardown_status,0,0,,,,lsl<=x<=usl,,
+,,,,NB_IOT_dut_teardown,NB_IOT_dut_teardown_status,0,0,,,,lsl<=x<=usl,,
+,,,,save_station_path_loss_cal_data,status,,,,,,is_true,,

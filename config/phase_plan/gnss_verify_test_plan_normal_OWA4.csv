@@ -1,0 +1,24 @@
+# Version: P1.1_2025.09.10_Normal,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ignore,comment,phase,method,method_params,phase_generation_rule,phase_generation_params,measurement_plan,phase_timeout,run_if,retry_if,max_retries,system,station_rf_path_scheme,band,channel,aggressor,meas_items,rx_meas_source,tx_meas_source,rx_rf_path,rx_power_level,target_cnr,SIGNAL_TO_NOISE,SIGNAL_TO_NOISE_SENSITIVITY,FREQUENCY_ERROR,FREQUENCY_ERROR_SENSITIVITY,POWER
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.instrument_init,,,,@measurement_from_callback,30,,,,GPS,,,,,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.dut_init,,,,@measurement_from_callback,30,,,,GPS,,,,,,,,,,,,,,,
+FALSE,,gnss_dut_info_report,,,,,config/measurement_plan/dut_info_plan.csv,30,,,,,,,,,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.measure,,,,@measurement_from_callback,30,,,,GPS,CU0H,L1,,,"SIGNAL_TO_NOISE,FREQUENCY_ERROR",DUT,,RX0,-130,40,carrier_to_noise_ratio_db_hz,carrier_to_noise_ratio_db_hz,frequency_error_hz,frequency_error_hz,power_dbm
+FALSE,,desense_aggressor_lte_b4_on,,,,,config/measurement_plan/desense_aggressor_on.csv,30,"{""callback"":{""func"":""RunIF.check_sku"",""param"":{""SKU"":""LTE,TEST_AT_LOCAL_MODE""}}}",,,,,,,,,,,,,,,,,,
+FALSE,,desense_aggressor_gnss_b4_on,,,,,config/measurement_plan/desense_aggressor_on.csv,30,,,,,,,,,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.measure,,,,@measurement_from_callback,30,,,,GPS,CU0H,L1,,lte_b4,SIGNAL_TO_NOISE_SENSITIVITY,DUT,,RX0,-130,40,carrier_to_noise_ratio_db_hz,"carrier_to_noise_ratio_db_hz,carrier_to_noise_ratio_db_hz_desense",frequency_error_hz,"frequency_error_hz,frequency_error_hz_desense",power_dbm
+FALSE,,desense_aggressor_gnss_b4_off,,,,,config/measurement_plan/desense_aggressor_off.csv,30,,,,,,,,,,,,,,,,,,,
+FALSE,,desense_aggressor_lte_b4_off,,,,,config/measurement_plan/desense_aggressor_off.csv,30,"{""callback"":{""func"":""RunIF.check_sku"",""param"":{""SKU"":""LTE,TEST_AT_LOCAL_MODE""}}}",,,,,,,,,,,,,,,,,,
+FALSE,,desense_aggressor_lte_b13_on,,,,,config/measurement_plan/desense_aggressor_on.csv,30,"{""callback"":{""func"":""RunIF.check_sku"",""param"":{""SKU"":""LTE,TEST_AT_LOCAL_MODE""}}}",,,,,,,,,,,,,,,,,,
+FALSE,,desense_aggressor_gnss_b13_on,,,,,config/measurement_plan/desense_aggressor_on.csv,30,,,,,,,,,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.measure,,,,@measurement_from_callback,30,,,,GPS,CU0H,L1,,lte_b13,SIGNAL_TO_NOISE_SENSITIVITY,DUT,,RX0,-130,40,carrier_to_noise_ratio_db_hz,"carrier_to_noise_ratio_db_hz,carrier_to_noise_ratio_db_hz_desense",frequency_error_hz,"frequency_error_hz,frequency_error_hz_desense",power_dbm
+FALSE,,desense_aggressor_gnss_b13_off,,,,,config/measurement_plan/desense_aggressor_off.csv,30,,,,,,,,,,,,,,,,,,,
+FALSE,,desense_aggressor_lte_b13_off,,,,,config/measurement_plan/desense_aggressor_off.csv,30,"{""callback"":{""func"":""RunIF.check_sku"",""param"":{""SKU"":""LTE,TEST_AT_LOCAL_MODE""}}}",,,,,,,,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.measure,,,,@measurement_from_callback,30,,,,GPS,CUN45H,L5,,,"SIGNAL_TO_NOISE,FREQUENCY_ERROR",DUT,,RX0,-100,70,carrier_to_noise_ratio_db_hz,carrier_to_noise_ratio_db_hz,frequency_error_hz,frequency_error_hz,power_dbm
+FALSE,,desense_aggressor_lte_b71_on,,,,,config/measurement_plan/desense_aggressor_on.csv,30,"{""callback"":{""func"":""RunIF.check_sku"",""param"":{""SKU"":""LTE,TEST_AT_LOCAL_MODE""}}}",,,,,,,,,,,,,,,,,,
+FALSE,,desense_aggressor_gnss_b71_on,,,,,config/measurement_plan/desense_aggressor_on.csv,30,,,,,,,,,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.measure,,,,@measurement_from_callback,30,,,,GPS,CUN45H,L5,,lte_b71,SIGNAL_TO_NOISE_SENSITIVITY,DUT,,RX0,-100,70,carrier_to_noise_ratio_db_hz,"carrier_to_noise_ratio_db_hz,carrier_to_noise_ratio_db_hz_desense",frequency_error_hz,"frequency_error_hz,frequency_error_hz_desense",power_dbm
+FALSE,,desense_aggressor_gnss_b71_off,,,,,config/measurement_plan/desense_aggressor_off.csv,30,,,,,,,,,,,,,,,,,,,
+FALSE,,desense_aggressor_lte_b71_off,,,,,config/measurement_plan/desense_aggressor_off.csv,30,"{""callback"":{""func"":""RunIF.check_sku"",""param"":{""SKU"":""LTE,TEST_AT_LOCAL_MODE""}}}",,,,,,,,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.dut_teardown,,,,@measurement_from_callback,30,,,,,,,,,,,,,,,,,,,
+FALSE,,,cte_test.rf.test_phases.gnss.tests.Gnss.instrument_teardown,,,,@measurement_from_callback,30,,,,,,,,,,,,,,,,,,,

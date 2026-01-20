@@ -1,0 +1,9 @@
+PyQt6==6.9.1
+RsInstrument==1.102.0
+numpy==2.3.3
+pandas==2.3.3
+PyVISA==1.15.0
+PyVISA-py==0.8.1
+PySerial>=3.0
+zeroconf==0.148.0
+psutil==7.1.1

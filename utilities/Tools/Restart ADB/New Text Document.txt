@@ -1,0 +1,21 @@
+Restart USB Port
+D:\Utility\RestartUsbPort\x64\RestartUsbPort.exe "USB\VID_05C6&PID_9060\2A311RUJWR004L"
+Alternatively, the RestartUsbPort can use Location or USB Port as parameter as well.
+
+D:\Utility\RestartUsbPort\x64\RestartUsbPort.exe -l
+...
+Name      : USB Composite Device
+DeviceID  : USB\VID_05C6&PID_9060\2A311RUJWR004L
+Location  : Port_#0002.Hub_#0002
+DriverKey : {36fc9e60-c465-11cf-8056-444553540000}\0007
+USB Port  : 1-2
+...
+D:\Utility\RestartUsbPort\x64\RestartUsbPort.exe 1-2
+or
+D:\Utility\RestartUsbPort\x64\RestartUsbPort.exe Port_#0002.Hub_#0002
+Once the "WinUsb Device" occur, try the following procedure to see if it fixs.
+
+Notes: these application need admin privileges.
+
+D:\Utility\devmanview-x64\DevManView /Uninstall "WinUsb Device"
+D:\Utility\RestartUsbPort\x64\RestartUsbPort.exe "USB\VID_05C6&PID_9060\2A311RUJWR004L"

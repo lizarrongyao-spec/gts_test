@@ -1,0 +1,11 @@
+command,stdout,stderr,returncode,match_criteria
+shell cat /sys/bus/platform/devices/*/modem_state,ONLINE\r\n,,,exact
+"shell cat /sys/firmware/devicetree/base/cpif/mif,name",s5300\r\n,,,exact
+shell getprop ro.bootmode,factory\r\n,,,exact
+shell getprop gsm.version.baseband,"g5300h-221111-221129-F-9345314,g5300h-221111-221129-F-9345314\r\n",,,exact
+adb wait-for-device,,,,exact
+shell cat /sys/class/power_supply/battery/capacity,75,,,exact
+shell getprop sys.boot_completed,1,,,exact
+devices -l,1234567890         device usb:4-2 product:factory_husky model:Factory_build_on_Husky device:husky transport_id:1,,,exact
+adb shell gyro temp,temp=23.1,,,exact
+adb shell barometer temp,temp=24.2,,,exact

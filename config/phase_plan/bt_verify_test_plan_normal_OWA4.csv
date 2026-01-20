@@ -1,0 +1,19 @@
+# Version: EVT_2025.11.24_Normal,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ignore,phase,method,standard,data_rate,station_rf_path_scheme,channel,chain,payload,tx_power_level,payload_length,packet_number,rx_power_level,rx_bits_number,rx_packet_number,wave_file,customized_mac_addr,meas_items,dut_chain_enable,hci_cmd,delay_ms,run_if,retry_if,max_retries,always_run,save_updates_only,phase_timeout,method_params,phase_generation_rule,phase_generation_params,measurement_plan
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.instrument_init,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.dut_init,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,BDR,P1DH5,CU0H,0,0,PRBS9,18.5,339,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,BDR,P1DH5,CU0H,39,0,PRBS9,18.5,339,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,BDR,P1DH5,CUN45H,78,0,PRBS9,18.5,339,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,EDR,P2DH5,CU0H,0,0,PRBS9,15.5,339,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,EDR,P2DH5,CU0H,39,0,PRBS9,15.5,339,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,EDR,P2DH5,CUN45H,78,0,PRBS9,15.5,339,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,LE1,LE1M,CU0H,37,0,PRBS9,18.5,37,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,LE1,LE1M,CU0H,17,0,PRBS9,18.5,37,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,LE1,LE1M,CUN45H,39,0,PRBS9,18.5,37,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.rx,LE1,LE1M,CU0H,37,0,PRBS9,,37,,-84,,1000,C:\ProgramData\Rohde-Schwarz\CMW\Data\waveform\library5\KV115_BT_LE_TestPacket.wv,43 01 00 00 25 43,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.rx,LE1,LE1M,CU0H,17,0,PRBS9,,37,,-84,,1000,C:\ProgramData\Rohde-Schwarz\CMW\Data\waveform\library5\KV115_BT_LE_TestPacket.wv,43 01 00 00 25 43,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.rx,LE1,LE1M,CUN45H,39,0,PRBS9,,37,,-84,,1000,C:\ProgramData\Rohde-Schwarz\CMW\Data\waveform\library5\KV115_BT_LE_TestPacket.wv,43 01 00 00 25 43,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.instrument_disconnect,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV2.dut_disconnect,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+TRUE,,cte_test.rf.test_phases.wbt_brcm.BTTestV2.save_loss_file,,,,,,,,,,,,,,,,,,,,,,,FALSE,30,,,,@measurement_from_callback

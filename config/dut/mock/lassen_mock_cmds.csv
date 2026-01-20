@@ -1,0 +1,62 @@
+command,stdout,stderr,returncode,match_criteria
+AT,AT\r\nOK\r\n,,0,exact
+ATE1,ATE1\r\nOK\r\n,,0,exact
+AT+GOOGSETPCIENODISLINK=1,AT+GOOGSETPCIENODISLINK=1\r\nOK\r\n,,0,exact
+AT+HNSSTOP,AT+HNSSTOP\r\nOK\r\n,,0,exact
+"AT\+LRFFINALSTART=93,\d*",{command}\r\n+LRFFINALSTART:1\r\nOK\r\n,,0,re.search
+AT+LMODETEST,{command}\r\n+LMODETEST:1\r\nOK\r\n,,0,exact
+"AT\+ANTSWSEL=\d*,\d*",{command}\r\nOK\r\n,,0,re.search
+AT\+LRXMODESET=\d*,{command}\r\n\r\nOK\r\n,,0,re.search
+"AT\+LSYNC=\d*,\d*,\d*",{command}\r\n\r\n+LSYNC:1\r\n\r\nOK\r\n,,0,re.search
+"AT\+LTXSENDREQ=\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*",{command}\r\n\r\n+LTXCHNSDREQ:1\r\n\r\nOK\r\n,,0,re.search
+"AT\+LRFACTREQ=\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*",{command}\r\n+LRFACTREQ:1\r\nOK\r\n,,0,re.search
+"AT\+LRXMEAS=\d*,\d*","{command}\r\n\r\n+LRXMEAS:-10699,-10758,9999,9999,2015,1917,9999,9999\r\n\r\nOK\r\n",,0,re.search
+"AT+PDREAD=2,0",{command}\r\n\r\n+PDREAD:24500\r\nOK\r\n,,0,exact
+AT+LTXSTOPREQ,{command}\r\nOK\r\n,,0,exact
+AT+LRFFINALFINISH,AT+LRFFINALFINISH\r\nOK\r\n,,0,exact
+AT\+NRFFINALSTART=\d*,{command}\r\n\r\n+NRFFINALSTART:1\r\n\r\nOK\r\n,,0,re.search
+AT\+NRXMODESET=\d*,{command}\r\n\r\nOK\r\n,,0,re.search
+"AT\+NRFSYNC=\d*,\d*,\d*,\d*,\d*,\d*",{command}\r\n\r\n+NRFSYNC:1\r\n\r\nOK\r\n,,0,re.search
+"AT\+NTXSENDREQ=\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*",{command}\r\n\r\n+NTXSENDREQ:1\r\n\r\nOK\r\n,,0,re.search
+"AT\+NRFACTREQ=\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*",{command}\r\n+NRFACTREQ:1\r\nOK\r\n,,0,re.search
+AT+NTXSTOPREQ=0,AT+NTXSTOPREQ=0\r\n\r\nOK\r\n,,0,exact
+"AT\+NRXMEAS=\d*,\d*","{command}\r\n\r\n+NRXMEAS:-10686,-10739,-20400,-20400,1833,-3000,-3000,-3000\r\n\r\nOK\r\n",,0,re.search
+"AT+PDREAD=6,0",{command}\r\n\r\n+PDREAD:24500\r\nOK\r\n,,0,exact
+AT+NRFFINALFINISH,AT+NRFFINALFINISH\r\n\r\n+NRFFINALFINISH:1\r\n\r\nOK\r\n,,0,exact
+AT+HSPATMSTART,AT+HSPATMSTART\r\n\r\nOK\r\n,,0,exact
+AT\+HRXMODESET=\d*,{command}\r\n\r\nOK\r\n,,0,re.search
+AT\+HDLSYNC=\d*,{command}\r\n\r\nOK\r\n,,0,re.search
+AT\+HTXPERSTART=\d*,{command}\r\n\r\nOK\r\n,,0,re.search
+AT\+HSETMAXPOWER=\d*,{command}\r\n\r\nOK\r\n,,0,re.search
+AT+HTXTRANSSWITCH=0,AT+HTXTRANSSWITCH=0\r\n\r\nOK\r\n,,0,exact
+AT+HDELULCHAN,AT+HDELULCHAN\r\n\r\nOK\r\n,,0,exact
+AT+HRXRSSIGET,"AT+HRXRSSIGET\r\n\r\n+RXRSSIGET: -8252,-9307\r\n\r\nOK\r\n",,0,exact
+AT\+HGETSENSE=\d*,{command}\r\n\r\n+GETSENSE: 0\r\n\r\nOK\r\n,,0,re.search
+AT+HSPATMEND,AT+HSPATMEND\r\n\r\nOK\r\n,,0,exact
+AT+TESTSTR,{command}\r\n\r\nOK\r\n,,0,exact
+"AT\+TESTSYNC=\d*,\d*,\d*,\d*",{command}\r\n\r\n+TESTSYNC:1\r\nOK\r\n,,0,re.search
+"AT\+TESTBER=\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*","{command}\r\n\r\n+TESTBER: -8010,0\r\n\r\nOK\r\n",,0,re.search
+AT+TESTRESET,AT+TESTRESET\r\n\r\nOK\r\n,,0,exact
+AT+TESTEND,AT+TESTEND\r\n\r\nOK\r\n,,0,exact
+AT\+EANTSWSEL=\d*,{command}\r\nOK\r\n,,0,re.search
+"AT\+MMTXSTART=\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*,\d*",{command}\r\n\r\n+MMTXSTART:1\r\n\r\nOK\r\n,,0,re.search
+"AT\+NBEAMSET=\d*,\d*,\d*",{command}\r\n\r\n+BEAMSET:0x8383\r\n\r\nOK\r\n,,0,re.search
+AT\+NRXSENSREQ=\d*,"{command}\r\n\r\n+NRXSENSREQ:-12367,-12411,0,0,640,662,0,0\r\n\r\nOK\r\n",,0,re.search
+"AT\+MMPDREAD=\d*,\d*,\d*",{command}\r\n\r\n+MMREAD:396\r\n\r\nOK\r\n,,0,re.search
+"AT\+MMWRITE=\d*,\d*,\d*,\d*",{command}\r\n\r\nOK\r\n,,0,re.search
+"AT+MMREAD=0,0,A23","AT+MMREAD=0,0,A23\r\n\r\n+MMREADHISPD: 0x12f\r\n\r\nOK\r\n",,0,exact
+"AT+MMREAD=0,0,A26","AT+MMREAD=0,0,A26\r\n\r\n+MMREADHISPD: 0x4f\r\n\r\nOK\r\n",,0,exact
+"AT+MMREAD=0,0,C9","AT+MMREAD=0,0,C9\r\n\r\n+MMREADHISPD: 0x3ff294\r\n\r\nOK\r\n",,0,exact
+"AT+MMREAD=0,0,1408","AT+MMREAD=0,0,1408\r\n\r\n+MMREADHISPD: 0x2\r\n\r\nOK\r\n",,0,exact
+AT+MMTXEND,AT+MMTXEND\r\n\r\n+MMTXEND:1\r\n\r\nOK\r\n,,0,exact
+AT+LRFCALFINISH,{command}\r\nOK\r\n,,0,exact
+"AT\+LRFCALSTART=\d*,\d*,\d*",{command}\r\n+LRFCALSTART:1\r\nOK\r\n,,0,re.search
+AT+LREGSETMTM,{command}\r\n+LREGSETMTM:1\r\nOK\r\n,,0,exact
+AT+LCALIIP2=0,{command}\r\n\r\nOK\r\n,,0,exact
+AT\+NCALTXDC=\d*,{command}\r\n+NCALTXDC:1\r\nOK\r\n,,0,re.search
+AT+NCALIIP2=0,{command}\r\n+NCALIIP2:1\r\nOK\r\n,,0,exact
+AT\+NGETTXDCVAL=\d*,"{command}\r\n+NGETTXDCVAL:1072,1032,1080,1032,-1,-1,-1,-1,0,0,1008,968,1008,960,-1,-1,-1,-1,0,0\r\nOK\r\n",,0,re.search
+"AT\+NPRECALSTART=\d*,\d*,\d*,\d*,\d*","{command}\r\n+NPRECALSTART:2500,2418,2249,2079,1881,1399,986,393,244,-373,-932,-1523,-2161,-2733,-3304,-3866,-4441,-4988,-9999,-9999,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\r\nOK\r\n",,0,re.search
+AT\+NMAINCALSTART=\d*,{command}\r\n+NRFMAINCALSTART:1\r\nOK\r\n,,0,re.search
+"AT\+NAFCDCXOCALREQ=\d*,\d*,\d*,\d*,\d*","{command}\r\n+NAFCDCXOCALREQ:1,27000,30648,-94384\r\nOK\r\n",,0,re.search
+AT\+ERXSEL=\d*,{command}\r\n\r\nOK\r\n,,0,re.search

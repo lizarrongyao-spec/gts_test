@@ -1,0 +1,392 @@
+product_group: w25
+product_chipset:
+    LTE: Qualcomm
+    WCDMA: Qualcomm
+    GNSS: Qualcomm
+    WIFI: SYNA
+    BT: SYNA
+phase_plan_translation: True #True: translate phase_plan to MARS readable format
+run_combination_in_phase_plan: #assign the columns in phase_plan to run combination
+    - band
+    - channel
+    - tx_rb_pos
+    - station_rf_path_scheme
+phase_plan:
+     - config/phase_plan/gnss_verify_test_plan_scan.csv
+     - config/phase_plan/wifi_verify_test_plan_scan.csv
+     - config/phase_plan/nb_iot_verify_rfm_test_plan_scan_sample.csv
+     - config/phase_plan/lte_verify_rfm_test_plan_scan_sample.csv
+#     - config/phase_plan/bt_verify_test_plan_scan.csv
+     - config/phase_plan/posttest_test_plan.csv
+test_sort_conditions_file_path: config/test_sort_conditions/test_sort_conditions.csv
+limit_file: config/test_limit/test_limits_scan.csv
+rf_connector_map_file: config/rf_connector_map/rf_connector_map.csv
+rf_channels_map_file: config/rf_channels_map/rf_test_channels.json
+station_loss_file: config/path_loss/station_rf_path_loss_scan_OWA4_<slot>.csv
+estimated_loss_file: config/path_loss/estimate_rf_path_loss_<slot>.csv
+phase_meas_name_format: CTE  # CTE or GTR
+secondary_yaml_file_path: config/secondary_yaml/FATP_RF_CELL_WBG.yaml
+device_clean_batch: utilities/device_clean.bat
+virtual_mode:
+    - dut:
+        state: off
+        comm_mock:
+            - adb:
+                comm_module_path: cte_test.common.communication.adb.adb_comm
+                mock_cmds_file_path: ./config/dut/mock/adb_mock_cmds.csv
+                mock_objects_file_path: ./config/dut/mock/adb_mock_objs.csv
+            - lassen:
+                comm_module_path: cte_test.common.communication.serial.serial_comm
+                mock_cmds_file_path: ./config/dut/mock/lassen_mock_cmds.csv
+                mock_objects_file_path: ./config/dut/mock/serial_mock_objs.csv
+        patch_file_path:
+            - ./config/dut/mock/android_dut_mock_objs.csv
+    - rf_equip:
+        state: off
+        patch_file_path:
+            - ./config/rf_equip/mock/cmw100_mock_objs.csv
+        comm_mock:
+            - cmw100:
+                comm_module_path: cte_test.common.communication.socket_scpi.socket_scpi
+                mock_cmds_file_path: ./config/rf_equip/mock/cmw100_mock_cmds.csv
+                mock_objects_file_path: ./config/rf_equip/mock/socket_mock_objs.csv
+
+AdbManagerConfig:
+  ENABLED: True
+  TCPIP_ENABLED: False
+  PC_IP_ADDRESS: 10.0.0.1
+  PC_PORT: 4000
+  ENABLE_HEARTBEAT: True
+  HEARTBEAT_INTERVAL: 5000
+  SLOT_INFO:
+    0-0:
+      ENABLED: True
+      TCPIP_ENABLED: False
+      GROUP: 0
+      USB_PORT: 10-1
+      TCPIP_PORT: 5555
+    1-0:
+      ENABLED: True
+      TCPIP_ENABLED: False
+      GROUP: 1
+      USB_PORT: 10-2
+      TCPIP_PORT: 5555
+    2-0:
+      ENABLED: True
+      TCPIP_ENABLED: False
+      GROUP: 2
+      USB_PORT: 10-3
+      TCPIP_PORT: 5555
+    3-0:
+      ENABLED: True
+      TCPIP_ENABLED: False
+      GROUP: 3
+      USB_PORT: 10-4
+      TCPIP_PORT: 5555
+  GROUP_INFO:
+    0:
+      ENABLED: True
+      TCPIP_ENABLED: False
+    1:
+      ENABLED: True
+      TCPIP_ENABLED: False
+    2:
+      ENABLED: True
+      TCPIP_ENABLED: False
+    3:
+      ENABLED: True
+      TCPIP_ENABLED: False
+
+QualcommDutRfController:
+    interface: serial     # Communication I/O interface to use:  serial, usb, adb, socket or virtual.
+    serial_port: none  # Serial comm I/O address to connect to such as COM3 for Windows or /dev/ttyACM0 for Linux.  Set to auto or none to find address using usb_port and/or device_description.  Not used if slot is passed in to QC driver, then the values under the slot group are used instead.
+    usb_port: none     # USB physical port location.  ex. 1-1:x.0.  Set to none if not using.  Used for multi-DUT testing on one PC.  Not used if slot is passed in to QC driver, then the values under the slot group are used instead.
+    device_description:  Qualcomm  # Looks for enumerated device that has description that matches this regex pattern.  Set to none or omit to ignore.
+    connect_timeout: 60  # sec
+    write_timeout: 5     # sec
+    read_timeout: 10     # sec
+    packet_framing_type: HDLC  # HDLC or NONHDLC
+    modem_enumerate_cmd: wearable  # Scheme of commands required to be sent to enumerate the modem.
+    log_to_file: default
+    log_to_console: false
+    min_log_level: 20
+    log_extended_details:  false  # Set to true to log additional extended details of the send/response commands.  Log the extended details if you want to copy the raw commands to send from QXDM or other Qualcomm tools.
+    rf_path_map_lookup_type: RECOMMENDED_RADIO_ALLOCATION
+    rf_path_map_file: ./GTR/config/<product>/rf_connector_map/dut_rf_path_map_data.csv
+    config_max_retries: 0  # Maximum allowed retries for technology config API when cmd exception occurs
+    delay_between_cmds: 0  #sec, Only used if cmd API supports it; should only be used for debug purposes
+    antenna_tune_codes:
+        channel: 1
+        address: 1
+        slave_id: 2
+    slot_info:
+      0-0:
+        interface: serial     # Communication I/O interface to use:  serial, usb, adb, socket or virtual.
+        serial_port: none  # Serial comm I/O address to connect to such as COM3 for Windows or /dev/ttyACM0 for Linux.  Set to auto or none to find address using usb_port and/or device_description.
+        usb_port: 1-1:x.0  # USB physical port location.  ex. 1-1:x.0.  Set to none if not using.  Used for multi-DUT testing on one PC.
+      1-0:
+        interface: serial     # Communication I/O interface to use:  serial, usb, adb, socket or virtual.
+        serial_port: none  # Serial comm I/O address to connect to such as COM3 for Windows or /dev/ttyACM0 for Linux.  Set to auto or none to find address using usb_port and/or device_description.
+        usb_port: 1-2:x.0  # USB physical port location.  ex. 1-1:x.0.  Set to none if not using.  Used for multi-DUT testing on one PC.
+      2-0:
+        interface: serial     # Communication I/O interface to use:  serial, usb, adb, socket or virtual.
+        serial_port: none  # Serial comm I/O address to connect to such as COM3 for Windows or /dev/ttyACM0 for Linux.  Set to auto or none to find address using usb_port and/or device_description.
+        usb_port: 1-3:x.0    # USB physical port location.  ex. 1-1:x.0.  Set to none if not using.  Used for multi-DUT testing on one PC.
+      3-0:
+        interface: serial     # Communication I/O interface to use:  serial, usb, adb, socket or virtual.
+        serial_port: none  # Serial comm I/O address to connect to such as COM3 for Windows or /dev/ttyACM0 for Linux.  Set to auto or none to find address using usb_port and/or device_description.
+        usb_port: 1-4:x.0    # USB physical port location.  ex. 1-1:x.0.  Set to none if not using.  Used for multi-DUT testing on one PC.
+
+rf_equip_using: cmw100
+cmw100:
+    interface: socket_scpi     #socket_scpi or visa
+    address:
+        box[1]: 127.0.0.1
+    port:
+        instrument[1]: 5025
+        instrument[2]: 5026
+        instrument[3]: 5027
+        instrument[4]: 5028
+        instrument[5]: 5029
+        instrument[6]: 5030
+        instrument[7]: 5031
+        instrument[8]: 5032
+    timeout: 10  # Default read timeout in seconds
+    slot_info:
+        0-0:
+            box: 1
+            instrument: 1
+        1-0:
+            box: 1
+            instrument: 2
+        2-0:
+            box: 1
+            instrument: 3
+        3-0:
+            box: 1
+            instrument: 4
+
+    LTE:
+        power_analyzer: GPRF  # LTE or GPRF; use GPRF to avoid need for LTE license
+        trigger_source:
+            FDD:
+                rx_sync: Free Run (Fast Sync)
+                rx_async: Free Run (Fast Sync)
+                gprf_rx_sync: Free Run
+                gprf_rx_async: Free Run
+            TDD:
+                rx_sync: "GPRF GEN1: Restart Marker"
+                rx_async: IF Power
+                gprf_rx_sync: "GPRF GEN1: Restart Marker"
+                gprf_rx_async: IF Power
+        waveform:
+            using: qualcomm
+            lassen:
+                dir_path: C:/CMW100_WV
+                Default:
+                    file: SMU_NodeB_Ant0_FRC_10MHz_LMT.wv
+                BW10_QPSK_FDD:
+                    file: SMU_NodeB_Ant0_FRC_10MHz_LMT.wv
+                BW10_QPSK_TDD:
+                    file: SMU_NodeB_Ant0_LTE_SENS_10MHz_TDD_CFG1_SF_CFG4_SIMO_woCIF_AGL8_RC.wv
+                CW:
+                    file: None
+                    frequency_offset_hz: 3000000
+            qualcomm:
+                dir_path: C:/ProgramData/Rohde-Schwarz/CMW/Data/waveform/library1
+                Default:
+                    file: KV110_LTE_FDD_10MHz_1RB_0SRB_QPSK_DCI1A.wv
+                BW5_SCS15_QPSK_FDD:
+                    file: KV110_LTE_FDD_5MHz_1RB_0SRB_QPSK_DCI1A.wv
+                BW10_SCS15_QPSK_FDD:
+                    file: KV110_LTE_FDD_10MHz_1RB_0SRB_QPSK_DCI1A.wv
+                BW15_SCS15_QPSK_FDD:
+                    file: KV110_LTE_FDD_15MHz_1RB_0SRB_QPSK_DCI1A.wv
+                BW20_SCS15_QPSK_FDD:
+                    file: KV110_LTE_FDD_20MHz_1RB_0SRB_QPSK_DCI1A.wv
+                BW5_SCS15_QPSK_TDD:
+                    file: KV110_LTE_TDD_5MHz_1RB_0SRB_QPSK_DCI1A.wv
+                BW10_SCS15_QPSK_TDD:
+                    file: KV110_LTE_TDD_10MHz_1RB_0SRB_QPSK_DCI1A.wv
+                CW:
+                    file: NONE
+                    frequency_offset_hz: 2000000
+    GNSS:
+        waveform:
+            using: qualcomm
+            qualcomm:
+                CW:
+                    file: None
+                    frequency_offset_hz:
+                        GPS:
+                          L1: 100000
+                          L5: 1000000
+                        GLONASS: 0
+                        BDS: 200000
+    WCDMA:
+        power_analyzer: WCDMA  # WCDMA or GPRF; use GPRF to avoid need for WCDMA license
+        scrambling_code: 13496235  # CDEFAB in hex
+        trigger_source:
+            rx_sync: Free Run (Fast Sync)
+            rx_async: Free Run (Fast Sync)
+            gprf_rx_sync: Free Run
+            gprf_rx_async: Free Run
+        waveform:
+            using: qualcomm
+            lassen:
+                dir_path: C:/CMW100_WV
+                Default:
+                    file: 3G_CAL_FINAL.wv
+            qualcomm:
+                dir_path: C:/ProgramData/Rohde-Schwarz/CMW/Data/waveform/library1
+                Default:
+                    file: RMC12_2_Max_0_9_04.wv
+                CW:
+                    file: NONE
+                    frequency_offset_hz: 300000
+    WIFI:
+      waveform:
+        using: broadcom
+        broadcom:
+          dir_path: C:\ProgramData\Rohde-Schwarz\CMW\Data\waveform\library5\
+          mac_address: 00:11:22:33:44:55
+          B_20_DSSS-1:
+            file: KV115_WLAN_11b_LONG_RATE01_LEN1024.wv
+          B_20_CCK-11:
+            file: KV115_WLAN_11b_LONG_RATE11_LEN1024.wv
+          AG_20_OFDM-6:
+            file: KV115_WLAN_11a_RATE06_LEN1000.wv
+          AG_20_OFDM-54:
+            file: KV115_WLAN_11a_RATE54_LEN1000.wv
+          N_20_MCS0:
+            file: KV115_WLAN_11n_HT_MF_BW20_MCS0_LEN1024.wv
+          N_20_MCS7:
+            file: KV115_WLAN_11n_HT_MF_BW20_MCS7_LEN1024.wv
+          N_40_MCS0:
+            file: KV115_WLAN_11n_HT_MF_BW40_MCS0_LEN1024.wv
+          N_40_MCS7:
+            file: KV115_WLAN_11n_HT_MF_BW40_MCS7_LEN1024.wv
+          AC_20_MCS8:
+            file: KV115_WLAN_11ac_VHT_BW20_MCS8_LEN1024.wv
+          AC_40_MCS0:
+            file: KV115_WLAN_11ac_VHT_BW40_MCS0_LEN1024.wv
+          AC_40_MCS7:
+            file: KV115_WLAN_11ac_VHT_BW40_MCS7_LEN1024.wv
+          AC_40_MCS9:
+            file: KV115_WLAN_11ac_VHT_BW40_MCS9_LEN1024.wv
+          AC_80_MCS0:
+            file: KV115_WLAN_11ac_VHT_BW80_MCS0_LEN1024.wv
+          AC_80_MCS9:
+            file: KV115_WLAN_11ac_VHT_BW80_MCS9_LEN1024.wv
+    BT:
+      waveform:
+        using: broadcom
+        broadcom:
+          dir_path: /ProgramData/Rohde-Schwarz/CMW/Data/waveform/library5
+          1DH5:
+            file: KV115_BT_DH1_432500000143_1slotBlank.wv
+            bd_addr: 432500000143
+            lt_addr: 0
+          2DH5:
+            file: KV115_BT_2DH5_432500000143_1slotBlank.wv
+            bd_addr: 432500000143
+            lt_addr: 0
+          3DH5:
+            file: KV115_BT_3DH5_432500000143_1slotBlank.wv
+            bd_addr: 432500000143
+            lt_addr: 0
+          1LE:
+            file: KV115_BT_LE_TestPacket.wv
+            bd_addr: 432500000143
+          2LE:
+            file: KV115_BT_LE_TestPacket.wv
+            bd_addr: 432500000143
+    NB_IOT:
+      power_analyzer: GPRF  # NB_IOT or GPRF; use GPRF to avoid need for NB_IOT license
+      trigger_source:
+        FDD:
+          rx_sync: IF Power
+          rx_async: IF Power
+          gprf_rx_sync: IF Power
+          gprf_rx_async: IF Power
+        TDD:
+          rx_sync: IF Power
+          rx_async: IF Power
+          gprf_rx_sync: IF Power
+          gprf_rx_async: IF Power
+      waveform:
+        using: qualcomm
+        qualcomm:
+          dir_path: C:/ProgramData/Rohde-Schwarz/CMW/Data/waveform/library1
+          CW:
+            file: NONE
+            frequency_offset_hz: 50000
+    scst_config:
+      mutex:
+        0:
+          enabled: True
+          name: vsa       # mutex name defined by user
+          scope: GLOBAL   # GLOBAL or INSTRUMENT
+          polling_interval_ms: 500
+          lock_duration_ms: 20000
+          timeout_ms: 20000
+        1:
+          enabled: True
+          name: vsg       # mutex name defined by user
+          scope: GLOBAL   # GLOBAL or INSTRUMENT
+          polling_interval_ms: 500
+          lock_duration_ms: 20000
+          timeout_ms: 20000
+      spectral_barrier:
+        0:
+          enabled: True
+          name: smt_rf_cell
+          scope: GLOBAL       # GLOBAL or INSTRUMENT
+          timeout_ms: 20000
+          polling_interval_ms: 300
+          signal_paths_count: 4
+          isolation_table:
+            1-2: 70
+            1-3: 100
+            1-4: 100
+            2-3: 100
+            2-4: 100
+            3-4: 70
+
+rf_shield_box_using: bojay7902
+bojay7902:
+  slot_info:
+    0-0:
+      interface: serial
+      serial_port: COM20  # COM2
+      baud_rate: 9600
+      usb_port: NONE
+      connect_timeout: 3
+      read_timeout: 3
+      inter_command_delay: 0.1
+    1-0:
+      interface: serial
+      serial_port: COM21  # COM2
+      baud_rate: 9600
+      usb_port: NONE
+      connect_timeout: 3
+      read_timeout: 3
+      inter_command_delay: 0.1
+
+rf_scu_using: bojaySwitch16P1T
+bojaySwitch16P1T:
+  slot_info:
+    0-0:
+      interface: serial
+      serial_port: COM4 # /dev/ttyUSB0
+      usb_port: NONE
+      connect_timeout: 3
+      read_timeout: 3
+      inter_command_delay: 0.1
+    1-0:
+      interface: serial
+      serial_port: COM5 # /dev/ttyUSB0
+      usb_port: NONE
+      connect_timeout: 3
+      read_timeout: 3
+      inter_command_delay: 0.1

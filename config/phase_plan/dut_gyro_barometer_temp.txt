@@ -1,0 +1,2 @@
+adb shell gyro temp||driver=dut.adb||timeout=10||parser=regex_parser||meas_names=dut_gyro_temperature_degC||pattern=temp=(.*)||capture_groups=1||data_types=float
+adb shell barometer temp||driver=dut.adb||timeout=10||parser=regex_parser||meas_names=dut_barometer_temperature_degC||pattern=temp=(.*)||capture_groups=1||data_types=float

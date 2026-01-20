@@ -1,0 +1,14 @@
+# Version: EVT_2025.12.01,,,,
+phase,measurement,method,method_params,return_key
+dut_info_report,DUT_sku,DUTInfo.read_sku,,sku
+dut_info_report,DUT_fw_version,DUTInfo.read_version,,fw_version
+dut_info_report,DUT_battery_level,DUTInfo.read_battery_level,,battery_level
+dut_info_report,DUT_battery_voltage,DUTInfo.read_adc_dump,,battery_voltage
+dut_info_report,DUT_pa_temperature,DUTInfo.read_adc_dump,,pa_temperature
+dut_info_report_lte_config,DUT_tune_code,DUTInfo.set_lte_tune_code,,lte_tune_code
+dut_info_report_ntn_config,DUT_tune_code_ntn,DUTInfo.set_lte_tune_code_ntn,,lte_tune_code_ntn
+nb_iot_dut_info_report,DUT_sku,DUTInfo.read_sku,,sku
+nb_iot_dut_info_report,DUT_battery_level,DUTInfo.read_battery_level,,battery_level
+nb_iot_dut_info_report,DUT_pa_temperature,DUTInfo.read_adc_dump,,pa_temperature
+nb_iot_dut_info_report,DUT_tune_code,DUTInfo.set_nb_iot_tune_code,,nb_iot_tune_code
+gnss_dut_info_report,DUT_sku,DUTInfo.read_sku,,sku

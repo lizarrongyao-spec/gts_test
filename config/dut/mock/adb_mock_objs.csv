@@ -1,0 +1,8 @@
+target_to_mock,return_value,side_effect,new_target
+cte_test.common.communication.adb.adb_manager.AdbManager.get_comm,,,cte_test.common.tools.mock_util.mock_comm.MockComm.get_comm
+cte_test.common.communication.adb.AdbComm.connect,,,cte_test.common.tools.mock_util.mock_comm.MockComm.connect
+cte_test.common.communication.adb.AdbComm.cmd_start,,,cte_test.common.tools.mock_util.mock_comm.MockComm.cmd_start
+cte_test.common.communication.adb.AdbComm.cmd_stop,,,cte_test.common.tools.mock_util.mock_comm.MockComm.cmd_stop
+cte_test.common.communication.adb.AdbComm.disconnect,,,cte_test.common.tools.mock_util.mock_comm.MockComm.disconnect
+cte_test.common.communication.adb.commands.cmd_start,,,cte_test.common.tools.mock_util.mock_comm.cmd_start
+cte_test.common.communication.adb.commands.cmd_stop,,,cte_test.common.tools.mock_util.mock_comm.cmd_stop

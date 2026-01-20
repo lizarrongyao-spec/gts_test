@@ -1,0 +1,13 @@
+# Version: P1_2025.07.01_Scan,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ignore,phase,method,band,station_rf_path_scheme,standard,data_rate,channel,chain,power_level,packet_number,bandwidth,RU_index,wifi_core,mac_address,wave_file,meas_items,delay_ms,chipset,run_if,retry_if,max_retries,always_run,save_updates_only,phase_timeout,method_params,phase_generation_rule,phase_generation_params,measurement_plan
+FALSE,,cte_test.rf.test_phases.wbt_brcm.WIFITestV3.instrument_init,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.WIFITestV3.dut_init,,,,,,,,,,,wlan0,,,,,syna4381,,,,,,30,,,,@measurement_from_callback
+FALSE,wlan_fw_version,,,,,,,,,,,,,,,,,,,,,,,30,,,,config/phase_plan/extension_wifi_plan.csv
+FALSE,,cte_test.rf.test_phases.wbt_brcm.WIFITestV3.tx,2G,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",N,MCS0,1,0,16,10,20,,wlan0,,,POWER,0,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.WIFITestV3.tx,2G,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",N,MCS0,7,0,16,10,20,,wlan0,,,POWER,0,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.WIFITestV3.tx,2G,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",N,MCS0,13,0,16,10,20,,wlan0,,,POWER,0,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.WIFITestV3.tx,5G,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",N,MCS0,36,0,16,10,20,,wlan0,,,POWER,0,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.WIFITestV3.tx,5G,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",N,MCS0,100,0,16,10,20,,wlan0,,,POWER,0,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.WIFITestV3.tx,5G,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",N,MCS0,165,0,16,10,20,,wlan0,,,POWER,0,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.WIFITestV3.instrument_disconnect,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.WIFITestV2.dut_disconnect,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback

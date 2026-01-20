@@ -1,0 +1,2 @@
+target_to_mock,return_value,side_effect,new_target
+cte_test.common.equipment.rf.rns.cmw100.Cmw100.get_instrument_info,"R&S,CMW100,1234567",,

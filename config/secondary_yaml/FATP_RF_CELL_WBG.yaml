@@ -1,0 +1,56 @@
+# factory info, must set
+AdbManagerConfig:
+  SLOT_INFO:
+    0-0:
+      GROUP: 0
+      USB_PORT: 2-3
+    1-0:
+      GROUP: 1
+      USB_PORT: 10-2
+    2-0:
+      GROUP: 2
+      USB_PORT: 10-3
+    3-0:
+      GROUP: 3
+      USB_PORT: 10-4
+
+QualcommDutRfController:
+    slot_info:
+      0-0:
+        interface: serial     # Communication I/O interface to use:  serial, usb, adb, socket or virtual.
+        serial_port: none  # Serial comm I/O address to connect to such as COM3 for Windows or /dev/ttyACM0 for Linux.  Set to auto or none to find address using usb_port and/or device_description.
+        usb_port: 1-6:x.0
+      1-0:
+        interface: serial     # Communication I/O interface to use:  serial, usb, adb, socket or virtual.
+        serial_port: none  # Serial comm I/O address to connect to such as COM3 for Windows or /dev/ttyACM0 for Linux.  Set to auto or none to find address using usb_port and/or device_description.
+        usb_port: 1-2:x.0
+      2-0:
+        interface: serial     # Communication I/O interface to use:  serial, usb, adb, socket or virtual.
+        serial_port: none  # Serial comm I/O address to connect to such as COM3 for Windows or /dev/ttyACM0 for Linux.  Set to auto or none to find address using usb_port and/or device_description.
+        usb_port: 1-3:x.0
+      3-0:
+        interface: serial     # Communication I/O interface to use:  serial, usb, adb, socket or virtual.
+        serial_port: none  # Serial comm I/O address to connect to such as COM3 for Windows or /dev/ttyACM0 for Linux.  Set to auto or none to find address using usb_port and/or device_description.
+        usb_port: 1-4:x.0
+
+
+cmw100:
+    address:
+        box[1]: 127.0.0.1
+        box[2]: 127.0.0.1
+    LTE:
+      power_analyzer: GPRF  # LTE or GPRF; use GPRF to avoid need for LTE license
+
+bojay7902:
+  slot_info:
+    0-0:
+      serial_port: COM20  # COM2
+    1-0:
+      serial_port: COM21  # COM2
+
+bojaySwitch16P1T:
+  slot_info:
+    0-0:
+      serial_port: COM9 # /dev/ttyUSB0
+    1-0:
+      serial_port: COM10 # /dev/ttyUSB0

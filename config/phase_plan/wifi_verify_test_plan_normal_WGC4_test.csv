@@ -1,0 +1,17 @@
+# Version: EVT_2025.11.24_Normal,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ignore,phase,method,band,station_rf_path_scheme,standard,data_rate,channel,chain,power_level,packet_number,bandwidth,RU_index,wifi_core,mac_address,wave_file,meas_items,delay_ms,coupler_list,operation,chipset,run_if,retry_if,max_retries,always_run,save_updates_only,phase_timeout,method_params,phase_generation_rule,phase_generation_params,measurement_plan
+FALSE,,WIFITest.instrument_init,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.dut_init,,,,,,,,,,,wlan0,,,,,,,syna4381,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,2G,CUN45H,N,MCS0,1,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,2G,CUN45H,N,MCS0,7,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,2G,CUN45H,N,MCS0,13,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,5G,CUFV,N,MCS0,36,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,5G,CUFH,N,MCS0,100,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,5G,CUFV,N,MCS0,100,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,5G,CUN45V,N,MCS0,165,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,5G,CUP45V,N,MCS0,165,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,5G,"[CU0H,CU0V,CUN45V,CUFH]",N,MCS0,36,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,5G,"[CUP45H,CU0V,CUN45V]",N,MCS0,100,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.gts_verify,5G,"[CUP45H,CUFH]",N,MCS0,165,0,16,10,20,,wlan0,,,POWER,0,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.instrument_disconnect,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,WIFITest.dut_disconnect,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback

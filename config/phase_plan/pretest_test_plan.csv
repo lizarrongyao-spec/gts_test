@@ -1,0 +1,3 @@
+# Version: EVT_2025.11.10,,,,,,,,,,,,
+ignore,phase,method,method_params,phase_generation_rule,phase_generation_params,measurement_plan,run_if,retry_if,max_retries,always_run,phase_timeout,sortable
+FALSE,dut_info_report,,,,,config/measurement_plan/dut_info_plan.csv,,,,,30,

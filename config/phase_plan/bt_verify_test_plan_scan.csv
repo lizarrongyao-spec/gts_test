@@ -1,0 +1,9 @@
+# Version: P1_2025.07.01_Scan,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ignore,phase,method,standard,data_rate,station_rf_path_scheme,channel,chain,payload,tx_power_level,payload_length,packet_number,rx_power_level,rx_bits_number,rx_packet_number,wave_file,customized_mac_addr,meas_items,dut_chain_enable,hci_cmd,delay_ms,run_if,retry_if,max_retries,always_run,save_updates_only,phase_timeout,method_params,phase_generation_rule,phase_generation_params,measurement_plan
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.instrument_init,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.dut_init,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,LE1,LE1M,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",37,0,PRBS9,18.5,37,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,LE1,LE1M,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",17,0,PRBS9,18.5,37,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.tx,LE1,LE1M,"[CUP45H,CUP45V,CU0H,CU0V,CUN45H,CUN45V,CUFH,CUFV,CBP45H,CBP45V,CB0H,CB0V,CBN45H,CBN45V,CBFH,CBFV]",39,0,PRBS9,18.5,37,10,,,,,,POWER,no,,0,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV3.instrument_disconnect,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback
+FALSE,,cte_test.rf.test_phases.wbt_brcm.BTTestV2.dut_disconnect,,,,,,,,,,,,,,,,,,,,,,,,30,,,,@measurement_from_callback

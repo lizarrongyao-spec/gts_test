@@ -1,0 +1,7 @@
+{
+  "include_by_extension": [".yaml", ".csv", ".json", ".py", ".zip"],
+  "include_by_folder": [],
+  "include_by_filepath": [],
+  "exclude_by_folder": ["config/path_loss"],
+  "exclude_by_filepath": ["config/path_loss/estimate_rf_path_loss_0-0.csv", "config/path_loss/station_rf_path_loss_0-0.csv"]
+}

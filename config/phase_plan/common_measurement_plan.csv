@@ -1,0 +1,7 @@
+# Version: P2_2024.09.14,,,,
+phase,measurement,method,method_params,return_key
+set_station_bits,status,StationBitsPhases.set_station_bits,,status
+set_station_bits,final_result,,,final_result
+set_station_bits,connection_type,,,connection_type
+set_station_bits,connection_status,,,connection_status
+check_station_bits,status,StationBitsPhases.check_station_bits,@stations_to_check=FATP-FINAL/FATP-AUDIO/FATP-ECG,status

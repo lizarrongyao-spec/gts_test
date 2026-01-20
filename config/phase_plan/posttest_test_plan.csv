@@ -1,0 +1,4 @@
+# Version: P2_2024.09.19,,,,,,,,,,,,,
+ignore,phase,method,method_params,phase_generation_rule,phase_generation_params,measurement_plan,run_if,retry_if,max_retries,always_run,phase_timeout,thermal_zones,sortable
+FALSE,save_station_path_loss_cal_data,,,,,./config/phase_plan/station_cal_measurement_plan.csv,,,,,30,,
+FALSE,set_station_bits,,,,,./config/phase_plan/common_measurement_plan.csv,,,,TRUE,10,,
